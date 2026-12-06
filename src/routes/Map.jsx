@@ -4,7 +4,7 @@ import PageHeader from '../components/PageHeader'
 export default function Map() {
   return (
     <div className="max-w-xl mx-auto px-4 py-5 pb-8 flex flex-col gap-5">
-      <PageHeader title="Refill map" subtitle="Fountains and refill stations near you" />
+      <PageHeader title="Refill map" subtitle="Drinking fountains near you" />
 
       <div className="rounded-2xl border border-line overflow-hidden h-[58dvh] min-h-72">
         <MapView />

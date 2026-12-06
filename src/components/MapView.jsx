@@ -7,7 +7,6 @@ import { isSupabaseEnabled } from '../lib/supabase'
 import { isRateable, summarize, fetchSummaries, fetchMyRatings, saveRating } from '../lib/ratings'
 import { useAuth } from '../state/AuthContext'
 import FountainRating from './FountainRating'
-import seedLocations from '../data/seedLocations.json'
 
 const DEFAULT_CENTER = [35.7796, -78.6382]
 
@@ -15,16 +14,10 @@ export const BROKEN_COLOR = '#a3a8a5'
 
 export const TYPE_COLORS = {
   fountain: '#2f93cf',
-  refill_station: '#0e9f6e',
-  store: '#7c6cf0',
-  cafe: '#d9892f',
 }
 
 export const TYPE_LABELS = {
   fountain: 'Fountain',
-  refill_station: 'Refill station',
-  store: 'Eco store',
-  cafe: 'Cafe',
 }
 
 const iconCache = new Map()
@@ -51,8 +44,9 @@ function FlyTo({ center }) {
 export default function MapView() {
   const { user } = useAuth()
   const [center, setCenter] = useState(DEFAULT_CENTER)
-  const [locations, setLocations] = useState(seedLocations)
+  const [locations, setLocations] = useState([])
   const [loading, setLoading] = useState(true)
+  const [failed, setFailed] = useState(false)
   const [summaries, setSummaries] = useState({})
   const [mine, setMine] = useState({ userId: null, ratings: {} })
 
@@ -93,7 +87,9 @@ export default function MapView() {
           const ids = new Set(prev.map(l => l.id))
           return [...prev, ...fountains.filter(f => !ids.has(f.id))]
         })
-      } catch { void 0 }
+      } catch {
+        if (!cancelled) setFailed(true)
+      }
       if (!cancelled) setLoading(false)
     }
 
@@ -114,7 +110,14 @@ export default function MapView() {
     <div className="relative h-full w-full">
       {loading && (
         <div className="absolute top-3 left-1/2 -translate-x-1/2 z-[1000] bg-surface border border-line px-3 py-1.5 rounded-full shadow-sm text-xs font-medium text-muted">
-          Finding refill points near you…
+          Finding fountains near you…
+        </div>
+      )}
+      {!loading && locations.length === 0 && (
+        <div className="absolute top-3 left-3 right-3 z-[1000] bg-surface border border-line px-3 py-2 rounded-xl shadow-sm text-xs text-muted text-center">
+          {failed
+            ? "Couldn't load fountains right now. Check your connection and try again."
+            : 'No fountains are on OpenStreetMap near here yet.'}
         </div>
       )}
       <MapContainer center={center} zoom={13} className="h-full w-full" zoomControl={false}>

@@ -4,7 +4,7 @@ import PageHeader from '../components/PageHeader'
 export default function Privacy() {
   return (
     <div className="max-w-xl mx-auto px-4 py-5 pb-10 flex flex-col gap-5">
-      <PageHeader title="Privacy Policy" subtitle="Last updated November 2026" />
+      <PageHeader title="Privacy Policy" subtitle="Last updated December 2026" />
 
       <section className="bg-surface rounded-2xl border border-line p-4 flex flex-col gap-2.5">
         <h2 className="text-sm font-semibold text-ink">Who this is</h2>
@@ -34,8 +34,10 @@ export default function Privacy() {
         <h2 className="text-sm font-semibold text-ink">Location</h2>
         <p className="text-[13px] text-muted leading-relaxed">
           The map feature can use your device's location, with your permission, to find nearby
-          water refill points using OpenStreetMap data. Your location is used only to load that
-          map and is never stored by BottleZero or attached to your account.
+          water fountains using OpenStreetMap data. To do that, your approximate location is sent
+          to a public OpenStreetMap search server (overpass-api.de, or overpass.private.coffee if
+          the first one is busy). Your location is used only to load that map and is never stored
+          by BottleZero or attached to your account.
         </p>
       </section>
 

@@ -55,14 +55,13 @@ describe('summarize', () => {
 })
 
 describe('isRateable', () => {
-  it('allows fountains and refill stations from OpenStreetMap and the seed list', () => {
+  it('allows fountains from OpenStreetMap', () => {
     expect(isRateable({ id: 'osm_123456', type: 'fountain' })).toBe(true)
-    expect(isRateable({ id: 'seed_2', type: 'refill_station' })).toBe(true)
   })
 
-  it('rejects cafes, stores and partner spots', () => {
-    expect(isRateable({ id: 'seed_5', type: 'cafe' })).toBe(false)
-    expect(isRateable({ id: 'seed_6', type: 'store' })).toBe(false)
+  it('rejects anything that is not an OpenStreetMap fountain', () => {
+    expect(isRateable({ id: 'osm_123456', type: 'cafe' })).toBe(false)
+    expect(isRateable({ id: 'seed_2', type: 'fountain' })).toBe(false)
     expect(isRateable({ id: 'partner_1', type: 'partner' })).toBe(false)
   })
 

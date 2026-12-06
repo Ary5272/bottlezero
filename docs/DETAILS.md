@@ -54,9 +54,8 @@ refill, and turning it into a game with friends.
 
 ### Locating alternatives (Map)
 - Interactive map centered on the user (defaults to Raleigh, NC if location is denied).
-- **Live water fountains** pulled from OpenStreetMap via the Overpass API.
-- Curated **seed locations** for refill spots.
-- Color-coded pins: fountain, refill station, eco-store, cafe.
+- **Live water fountains** pulled from OpenStreetMap via the Overpass API, with a backup server if the main one is busy.
+- Pins come only from OpenStreetMap drinking-water data. A fountain turns gray when someone reports it broken.
 - **Fountain ratings**: signed-in users can mark a fountain as working or broken, and whether
   they would drink from it. Everyone sees the totals ("Works · 4 of 5 would drink from it"),
   never who rated. A fountain whose latest rating says broken turns gray on the map.
@@ -177,7 +176,7 @@ bottlezero/
                           ReminderContext, TourContext
     lib/                  storage, impact, badges, rewards, streak, ratings, overpass,
                           share, shareCard, native, pwa, supabase (+ *.test.js)
-    data/                 facts.json, seedLocations.json
+    data/                 facts.json
 ```
 
 ---

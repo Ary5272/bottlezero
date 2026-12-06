@@ -1,7 +1,7 @@
 import { supabase, isSupabaseEnabled } from './supabase'
 
-const RATEABLE_TYPES = ['fountain', 'refill_station']
-const RATEABLE_ID = /^(osm|seed)_[0-9]+$/
+const RATEABLE_TYPES = ['fountain']
+const RATEABLE_ID = /^osm_[0-9]+$/
 
 export function isRateable(loc) {
   return RATEABLE_TYPES.includes(loc.type) && RATEABLE_ID.test(loc.id)
