@@ -92,7 +92,7 @@ export default function Onboarding({ onDone }) {
             )}
 
             {key === 'tour-map' && (
-              <TourSlide title="Find places to refill" desc="The map shows water fountains, refill stations, eco-stores, and partner spots with perks near you.">
+              <TourSlide title="Find places to refill" desc="The map shows water fountains, refill stations and eco-stores near you, so you never have to buy a bottle.">
                 <MapMock />
               </TourSlide>
             )}
@@ -263,7 +263,7 @@ function MapMock() {
     { c: '#2f93cf', top: '22%', left: '30%' },
     { c: '#0e9f6e', top: '40%', left: '64%' },
     { c: '#7c6cf0', top: '62%', left: '38%' },
-    { c: '#d9892f', top: '30%', left: '78%' },
+    { c: '#2f93cf', top: '30%', left: '78%' },
   ]
   return (
     <div className="flex flex-col gap-2.5">
@@ -274,7 +274,7 @@ function MapMock() {
         ))}
       </div>
       <div className="flex flex-wrap gap-x-3 gap-y-1 justify-center">
-        {[['#2f93cf', 'Fountain'], ['#0e9f6e', 'Station'], ['#d9892f', 'Partner']].map(([c, l]) => (
+        {[['#2f93cf', 'Fountain'], ['#0e9f6e', 'Station'], ['#7c6cf0', 'Eco store']].map(([c, l]) => (
           <span key={l} className="inline-flex items-center gap-1 text-[10px] text-muted">
             <span className="w-2 h-2 rounded-full" style={{ background: c }} />{l}
           </span>

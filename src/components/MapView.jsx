@@ -8,7 +8,6 @@ import { isRateable, summarize, fetchSummaries, fetchMyRatings, saveRating } fro
 import { useAuth } from '../state/AuthContext'
 import FountainRating from './FountainRating'
 import seedLocations from '../data/seedLocations.json'
-import partners from '../data/partners.json'
 
 const DEFAULT_CENTER = [35.7796, -78.6382]
 
@@ -19,7 +18,6 @@ export const TYPE_COLORS = {
   refill_station: '#0e9f6e',
   store: '#7c6cf0',
   cafe: '#d9892f',
-  partner: '#0a7d57',
 }
 
 export const TYPE_LABELS = {
@@ -27,7 +25,6 @@ export const TYPE_LABELS = {
   refill_station: 'Refill station',
   store: 'Eco store',
   cafe: 'Cafe',
-  partner: 'Partner',
 }
 
 const iconCache = new Map()
@@ -54,7 +51,7 @@ function FlyTo({ center }) {
 export default function MapView() {
   const { user } = useAuth()
   const [center, setCenter] = useState(DEFAULT_CENTER)
-  const [locations, setLocations] = useState([...seedLocations, ...partners])
+  const [locations, setLocations] = useState(seedLocations)
   const [loading, setLoading] = useState(true)
   const [summaries, setSummaries] = useState({})
   const [mine, setMine] = useState({ userId: null, ratings: {} })
@@ -146,7 +143,6 @@ export default function MapView() {
                   <>
                     <span style={{ fontWeight: 600 }}>{loc.name}</span><br />
                     <span style={{ fontSize: 12, color: '#71776f' }}>{TYPE_LABELS[loc.type] || loc.type}</span>
-                    {loc.perk && <><br /><span style={{ fontSize: 12, color: '#0a7d57' }}>{loc.perk}</span></>}
                     {loc.address && <><br /><span style={{ fontSize: 12 }}>{loc.address}</span></>}
                   </>
                 )}

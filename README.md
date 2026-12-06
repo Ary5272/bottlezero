@@ -32,7 +32,7 @@ Plastic water bottles are one of the easiest kinds of waste to avoid, but most p
 
 - **Log a refill in one tap**, with where you refilled (home, fountain, refill station, or store), plus undo.
 - **See your impact:** bottles saved, plastic avoided, CO₂ prevented, and money saved, with daily goals and streaks.
-- **Find refills on a live map** of real drinking fountains from OpenStreetMap, plus refill stations and partner spots.
+- **Find refills on a live map** of real drinking fountains from OpenStreetMap, plus refill stations and eco-stores.
 - **Rate fountains:** mark a fountain as working or broken, and whether you'd drink from it, so others know before they go.
 - **Compete with friends** through join-code challenges and leaderboards, plus a community-wide counter.
 - **Earn points, levels, badges, and perks** as you save more.
@@ -99,7 +99,7 @@ src/
   components/   shared UI (log button, map, fountain ratings, onboarding, walkthrough, ...)
   state/        React context for app data, accounts, theme, reminders, and the walkthrough
   lib/          impact math, badges, streaks, ratings, Supabase client (with unit tests)
-  data/         facts, seed refill locations, partner spots
+  data/         facts, seed refill locations
 api/            Python serverless function for impact equivalents
 supabase/       database schema, security rules, and functions
 android/        the Android app (Capacitor)
