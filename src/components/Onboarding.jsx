@@ -66,13 +66,13 @@ export default function Onboarding({ onDone }) {
           <div className="sheet-up">
             {key === 'welcome' && (
               <div className="flex flex-col items-center text-center gap-5">
-                <span className="grid place-items-center w-16 h-16 rounded-[20px] bg-accent text-white shadow-[0_10px_30px_-8px_rgba(14,159,110,0.5)]">
+                <span className="grid place-items-center w-16 h-16 rounded-[20px] bg-accent text-white">
                   <Icon name="droplet" size={32} stroke={2.2} />
                 </span>
                 <div>
-                  <h1 className="text-[26px] font-bold tracking-tight text-ink leading-tight">Welcome to BottleZero</h1>
+                  <h1 className="font-display text-[30px] font-bold text-ink leading-tight">Welcome to BottleZero</h1>
                   <p className="text-[15px] text-muted mt-2 leading-relaxed">
-                    A simple way to cut single-use plastic — and actually see the difference you make.
+                    A simple way to cut single-use plastic and actually see the difference you make.
                   </p>
                 </div>
                 <p className="text-xs text-faint">Here's a quick look at how it works.</p>
@@ -86,7 +86,7 @@ export default function Onboarding({ onDone }) {
             )}
 
             {key === 'tour-track' && (
-              <TourSlide title="Watch your impact grow" desc="Each bottle turns into real numbers — plastic, CO₂, and money saved — plus daily streaks to keep you going.">
+              <TourSlide title="Watch your impact grow" desc="Each bottle turns into real numbers: plastic, CO₂ and money saved. Daily streaks keep you going.">
                 <TrackMock />
               </TourSlide>
             )}
@@ -105,7 +105,7 @@ export default function Onboarding({ onDone }) {
 
             {key === 'setup' && (
               <div className="flex flex-col gap-5">
-                <StepHeading title="Make it yours" sub="Set a name and a daily goal — you can change these anytime." />
+                <StepHeading title="Make it yours" sub="Set a name and a daily goal. You can change these anytime." />
                 <div>
                   <label className="text-xs text-muted block mb-1.5">Display name</label>
                   <input type="text" value={name} onChange={e => setName(e.target.value)} placeholder="Your name (optional)" className={inputCls} />
@@ -135,7 +135,7 @@ export default function Onboarding({ onDone }) {
                     ? 'Your progress is synced to the cloud.'
                     : isSupabaseEnabled
                       ? 'Create an account to sync across devices and join friend challenges.'
-                      : 'Cloud accounts aren’t set up — your data stays on this device.'} />
+                      : 'Cloud accounts aren’t set up, so your data stays on this device.'} />
                 {user ? (
                   <div className="flex items-center gap-3 bg-surface border border-line rounded-2xl p-4">
                     <span className="grid place-items-center w-10 h-10 rounded-full bg-accent-soft text-accent shrink-0">
@@ -164,7 +164,7 @@ export default function Onboarding({ onDone }) {
         </div>
       </div>
 
-      <div className="border-t border-line bg-surface/80 backdrop-blur-sm">
+      <div className="border-t border-line bg-surface">
         <div className="max-w-sm mx-auto px-6 py-4 flex flex-col gap-3" style={{ paddingBottom: 'max(1rem, env(safe-area-inset-bottom))' }}>
           <div className="flex justify-center gap-1.5">
             {STEPS.map((_, idx) => (
@@ -198,7 +198,7 @@ function TourSlide({ title, desc, children }) {
     <div className="flex flex-col items-center text-center gap-5">
       <div className="w-full rounded-3xl border border-line bg-canvas p-5 shadow-soft">{children}</div>
       <div>
-        <h1 className="text-[22px] font-bold tracking-tight text-ink leading-tight">{title}</h1>
+        <h1 className="font-display text-[25px] font-bold text-ink leading-tight">{title}</h1>
         <p className="text-[14px] text-muted mt-1.5 leading-relaxed">{desc}</p>
       </div>
     </div>
@@ -208,7 +208,7 @@ function TourSlide({ title, desc, children }) {
 function StepHeading({ title, sub }) {
   return (
     <div className="text-center">
-      <h1 className="text-[24px] font-bold tracking-tight text-ink leading-tight">{title}</h1>
+      <h1 className="font-display text-[27px] font-bold text-ink leading-tight">{title}</h1>
       <p className="text-sm text-muted mt-1.5">{sub}</p>
     </div>
   )
@@ -219,13 +219,10 @@ function LogMock() {
     <div className="flex flex-col items-center gap-3">
       <div
         className="grid place-items-center w-24 h-24 rounded-full text-white"
-        style={{
-          background: 'linear-gradient(155deg, color-mix(in srgb, var(--c-accent) 92%, white), var(--c-accent-dark))',
-          boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.28), 0 12px 26px -12px color-mix(in srgb, var(--c-accent) 70%, transparent)',
-        }}>
+        style={{ background: 'var(--c-accent)', boxShadow: '0 6px 14px -8px rgba(0, 0, 0, 0.35)' }}>
         <div className="flex flex-col items-center">
           <Icon name="plus" size={22} stroke={2.6} />
-          <span className="text-[8px] font-semibold tracking-[0.12em] mt-0.5 text-white/90">LOG</span>
+          <span className="text-[10px] font-bold mt-0.5 text-white">Log</span>
         </div>
       </div>
       <div className="flex gap-1.5">
@@ -247,14 +244,14 @@ function TrackMock() {
     { icon: 'cloud', n: '10.6', l: 'kg CO₂' },
   ]
   return (
-    <div className="grid grid-cols-2 gap-2.5">
-      {tiles.map(t => (
-        <div key={t.l} className="bg-surface border border-line rounded-xl p-2.5 text-left">
-          <span className={`grid place-items-center w-6 h-6 rounded-md mb-1.5 ${t.accent ? 'bg-accent-soft text-accent' : 'bg-line/50 text-muted'}`}>
-            <Icon name={t.icon} size={12} stroke={2} />
-          </span>
-          <p className="text-lg font-bold text-ink leading-none tabular-nums">{t.n}</p>
-          <p className="text-[10px] text-faint mt-0.5">{t.l}</p>
+    <div className="grid grid-cols-2 bg-surface border border-line rounded-xl">
+      {tiles.map((t, idx) => (
+        <div key={t.l} className={`p-2.5 text-left ${idx % 2 ? 'border-l border-line' : ''} ${idx > 1 ? 'border-t border-line' : ''}`}>
+          <p className="text-[10px] text-muted flex items-center gap-1">
+            <Icon name={t.icon} size={11} stroke={2} className={t.accent ? 'text-accent' : 'text-faint'} />
+            {t.l}
+          </p>
+          <p className="font-display text-xl font-bold text-ink leading-none tabular-nums mt-1">{t.n}</p>
         </div>
       ))}
     </div>
@@ -305,9 +302,9 @@ function SocialMock() {
         </div>
       </div>
       <div className="bg-surface border border-line rounded-xl p-2.5 flex flex-col gap-1.5">
-        {[['🥇', 'You', '128'], ['🥈', 'Maya', '94'], ['🥉', 'Jordan', '71']].map(([m, n, v]) => (
+        {[['1', 'You', '128'], ['2', 'A friend', '94'], ['3', 'A classmate', '71']].map(([m, n, v]) => (
           <div key={n} className="flex items-center gap-2 text-[11px]">
-            <span className="w-4 text-center">{m}</span>
+            <span className="w-4 text-center font-bold text-faint tabular-nums">{m}</span>
             <span className="flex-1 text-left text-ink">{n}</span>
             <span className="font-semibold text-accent tabular-nums">{v}</span>
           </div>

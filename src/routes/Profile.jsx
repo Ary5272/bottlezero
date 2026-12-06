@@ -96,7 +96,7 @@ export default function Profile() {
                 </p>
                 {perks.title && (
                   <p className="text-[11px] font-semibold text-amber-500 flex items-center gap-1 mt-0.5">
-                    <Icon name="sparkle" size={11} stroke={2.4} /> {perks.title}
+                    <Icon name="star" size={11} stroke={2.4} /> {perks.title}
                   </p>
                 )}
               </div>
@@ -202,7 +202,7 @@ export default function Profile() {
         <RowLink to="/about" icon="leaf" label="About & impact sources" />
         <RowLink to="/privacy" icon="lock" label="Privacy policy" />
         <RowLink to="/delete-account" icon="trash" label="Delete my account" />
-        {canRate && <RowButton icon="sparkle" label="Rate BottleZero" onClick={rateApp} />}
+        {canRate && <RowButton icon="star" label="Rate BottleZero" onClick={rateApp} />}
         <RowButton icon="download" label="Export my data" onClick={exportData} />
         <RowButton icon="refresh" label="Replay the tour" onClick={replayTour} />
       </section>

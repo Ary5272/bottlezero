@@ -34,10 +34,10 @@ export default function Dashboard() {
   }
 
   const nudge = totalBottles === 0
-    ? { icon: 'sparkle', text: 'Tap the button to log your first saved bottle.' }
+    ? { icon: 'bottle', text: 'Tap the button to log your first saved bottle.' }
     : todayCount === 0
       ? { icon: 'flame', text: streak.current > 0
-          ? `Don't break your ${streak.current}-day streak — log one today!`
+          ? `Don't break your ${streak.current}-day streak. Log one today!`
           : "You haven't logged today. One tap keeps you going." }
       : null
 
@@ -124,12 +124,12 @@ export default function Dashboard() {
         </p>
       </section>
 
-      <div className="grid grid-cols-2 gap-3">
+      <section className="grid grid-cols-2 bg-surface rounded-2xl border border-line shadow-soft">
         <StatCard icon="bottle" label="bottles saved" value={totalBottles} accent />
-        <StatCard icon="flame" label="day streak" value={streak.current} />
-        <StatCard icon="leaf" label="plastic avoided" value={impact.plasticKg} unit="kg" />
-        <StatCard icon="cloud" label="CO₂ prevented" value={impact.co2Kg} unit="kg" />
-      </div>
+        <StatCard icon="flame" label="day streak" value={streak.current} className="border-l border-line" />
+        <StatCard icon="leaf" label="plastic avoided" value={impact.plasticKg} unit="kg" className="border-t border-line" />
+        <StatCard icon="cloud" label="CO₂ prevented" value={impact.co2Kg} unit="kg" className="border-t border-l border-line" />
+      </section>
 
       <CommunityImpact />
 
@@ -140,7 +140,7 @@ export default function Dashboard() {
         </div>
         <p className="text-[13px] text-muted leading-relaxed">
           You've kept <strong className="text-ink font-semibold">{impact.plasticKg} kg</strong> of plastic out of
-          landfills and avoided <strong className="text-ink font-semibold">{impact.co2Kg} kg</strong> of CO₂ —
+          landfills and avoided <strong className="text-ink font-semibold">{impact.co2Kg} kg</strong> of CO₂,
           about <strong className="text-ink font-semibold">{(impact.co2Kg / 0.21).toFixed(1)} miles</strong> of driving.
         </p>
         <button
@@ -153,7 +153,7 @@ export default function Dashboard() {
       </section>
 
       <div className="grid grid-cols-2 gap-3">
-        <HubLink to="/insights" icon="chart" title="Dashboard" desc="Trends & charts" />
+        <HubLink to="/insights" icon="chart" title="Dashboard" desc="Your trends" />
         <HubLink to="/learn" icon="book" title="Learn" desc="Facts & tips" />
       </div>
     </div>

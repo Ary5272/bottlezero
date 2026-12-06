@@ -2,8 +2,8 @@ import { useTheme } from '../state/ThemeContext'
 import Icon from './Icon'
 
 const OPTIONS = [
-  { key: 'light', label: 'Light', icon: 'sparkle' },
-  { key: 'dark', label: 'Dark', icon: 'droplet' },
+  { key: 'light', label: 'Light', icon: 'sun' },
+  { key: 'dark', label: 'Dark', icon: 'moon' },
   { key: 'system', label: 'Auto', icon: 'settings' },
 ]
 

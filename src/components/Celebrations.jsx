@@ -36,13 +36,13 @@ export default function Celebrations() {
     }
 
     if (level.levelNumber > prev.current.levelNum) {
-      toast(`Level up! You're now a ${level.name}`, { icon: 'sparkle' })
+      toast(`Level up! You're now a ${level.name}`, { icon: 'leaf' })
       confettiBurst()
     }
 
     const goalMet = todayCount >= profile.dailyGoal
     if (goalMet && !prev.current.goalMet) {
-      toast('Daily goal reached! 🌱', { icon: 'target' })
+      toast('Daily goal reached!', { icon: 'target' })
       confettiBurst()
     }
 

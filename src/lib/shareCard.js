@@ -1,6 +1,8 @@
 import { localDay } from './date'
 
 const DROP = 'M0 -12 C 7 -2, 9 4, 0 12 C -9 4, -7 -2, 0 -12 Z'
+const SANS = '"Atkinson Hyperlegible Next Variable", "Segoe UI", sans-serif'
+const DISPLAY = '"Fraunces Variable", Georgia, serif'
 
 function rr(ctx, x, y, w, h, r) {
   ctx.beginPath()
@@ -15,7 +17,7 @@ function rr(ctx, x, y, w, h, r) {
 function fitFont(ctx, text, weight, max, maxWidth) {
   let size = max
   do {
-    ctx.font = `${weight} ${size}px Inter, "Segoe UI", sans-serif`
+    ctx.font = `${weight} ${size}px ${DISPLAY}`
     if (ctx.measureText(text).width <= maxWidth) return size
     size -= 10
   } while (size > 60)
@@ -29,10 +31,7 @@ function drawCard({ bottles, plasticKg, co2Kg, moneySaved, streak }) {
   canvas.height = S
   const ctx = canvas.getContext('2d')
 
-  const bg = ctx.createLinearGradient(0, 0, S, S)
-  bg.addColorStop(0, '#10a873')
-  bg.addColorStop(1, '#0a7f56')
-  ctx.fillStyle = bg
+  ctx.fillStyle = '#0a7d57'
   ctx.fillRect(0, 0, S, S)
 
   ctx.save()
@@ -54,19 +53,19 @@ function drawCard({ bottles, plasticKg, co2Kg, moneySaved, streak }) {
   ctx.restore()
 
   ctx.fillStyle = '#ffffff'
-  ctx.font = '800 58px Inter, "Segoe UI", sans-serif'
+  ctx.font = `700 58px ${SANS}`
   ctx.textBaseline = 'middle'
   ctx.fillText('BottleZero', 196, 122)
 
   ctx.textAlign = 'center'
   ctx.globalAlpha = 0.85
-  ctx.font = '600 36px Inter, "Segoe UI", sans-serif'
-  ctx.fillText('SINGLE-USE BOTTLES AVOIDED', S / 2, 330)
+  ctx.font = `700 40px ${SANS}`
+  ctx.fillText('Single-use bottles avoided', S / 2, 330)
   ctx.globalAlpha = 1
 
   const countText = Number(bottles).toLocaleString()
   const countSize = fitFont(ctx, countText, 800, 230, S - 160)
-  ctx.font = `800 ${countSize}px Inter, "Segoe UI", sans-serif`
+  ctx.font = `800 ${countSize}px ${DISPLAY}`
   ctx.fillText(countText, S / 2, 480)
 
   const stats = [
@@ -79,26 +78,26 @@ function drawCard({ bottles, plasticKg, co2Kg, moneySaved, streak }) {
   const startX = (S - (pw * 3 + gap * 2)) / 2
   stats.forEach(([value, label], i) => {
     const x = startX + i * (pw + gap)
-    ctx.globalAlpha = 0.14
-    rr(ctx, x, 620, pw, 150, 26)
-    ctx.fillStyle = '#ffffff'
-    ctx.fill()
-    ctx.globalAlpha = 1
-    ctx.font = '700 46px Inter, "Segoe UI", sans-serif'
+    if (i > 0) {
+      ctx.globalAlpha = 0.35
+      ctx.fillRect(x - gap / 2 - 1, 630, 2, 130)
+      ctx.globalAlpha = 1
+    }
+    ctx.font = `800 50px ${DISPLAY}`
     ctx.fillText(value, x + pw / 2, 675)
-    ctx.globalAlpha = 0.8
-    ctx.font = '500 27px Inter, "Segoe UI", sans-serif'
+    ctx.globalAlpha = 0.85
+    ctx.font = `400 28px ${SANS}`
     ctx.fillText(label, x + pw / 2, 730)
     ctx.globalAlpha = 1
   })
 
   if (streak > 1) {
-    ctx.font = '600 36px Inter, "Segoe UI", sans-serif'
+    ctx.font = `700 36px ${SANS}`
     ctx.fillText(`${streak}-day streak and counting`, S / 2, 850)
   }
 
   ctx.globalAlpha = 0.75
-  ctx.font = '500 30px Inter, "Segoe UI", sans-serif'
+  ctx.font = `400 30px ${SANS}`
   ctx.fillText('bottlezero.vercel.app', S / 2, 980)
   ctx.globalAlpha = 1
 
@@ -109,8 +108,8 @@ export async function shareImpactCard(stats) {
   try {
     if (document.fonts?.load) {
       await Promise.all([
-        document.fonts.load('800 100px Inter'),
-        document.fonts.load('600 36px Inter'),
+        document.fonts.load(`800 100px ${DISPLAY}`),
+        document.fonts.load(`700 36px ${SANS}`),
       ]).catch(() => {})
     }
     const canvas = drawCard(stats)
@@ -123,7 +122,7 @@ export async function shareImpactCard(stats) {
         await navigator.share({
           files: [file],
           title: 'My BottleZero impact',
-          text: `${stats.bottles} single-use bottles avoided with BottleZero 🌍`,
+          text: `${stats.bottles} single-use bottles avoided with BottleZero`,
         })
         return 'shared'
       } catch (e) {

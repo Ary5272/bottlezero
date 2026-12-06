@@ -9,6 +9,8 @@ import { ReminderProvider } from './state/ReminderContext'
 import { TourProvider } from './state/TourContext'
 import './lib/pwa'
 import { initNativeStatusBar } from './lib/native'
+import '@fontsource-variable/atkinson-hyperlegible-next'
+import '@fontsource-variable/fraunces/opsz.css'
 import './index.css'
 import App from './App.jsx'
 

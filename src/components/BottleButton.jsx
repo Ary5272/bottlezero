@@ -34,7 +34,7 @@ export default function BottleButton({ source = 'home' }) {
 
   return (
     <div className="flex flex-col items-center gap-4">
-      <div className="relative w-44 h-44 hero-glow">
+      <div className="relative w-44 h-44">
         <svg viewBox="0 0 128 128" className="w-full h-full -rotate-90 relative z-10">
           <circle cx="64" cy="64" r={R} fill="none" stroke="var(--c-line)" strokeWidth="6" />
           <circle
@@ -55,19 +55,15 @@ export default function BottleButton({ source = 'home' }) {
           onClick={handleLog}
           aria-label="Log a saved bottle"
           style={{
-            background: gold
-              ? 'linear-gradient(155deg, #f8d75c, #dca10e)'
-              : 'linear-gradient(155deg, color-mix(in srgb, var(--c-accent) 92%, white), var(--c-accent-dark))',
-            boxShadow: gold
-              ? 'inset 0 1px 0 rgba(255,255,255,0.45), inset 0 -2px 6px rgba(120,80,0,0.2), 0 14px 30px -12px rgba(220,161,14,0.75)'
-              : 'inset 0 1px 0 rgba(255,255,255,0.28), inset 0 -2px 6px rgba(0,0,0,0.12), 0 14px 30px -12px color-mix(in srgb, var(--c-accent) 70%, transparent)',
+            background: gold ? '#e8b31c' : 'var(--c-accent)',
+            boxShadow: '0 8px 18px -10px rgba(0, 0, 0, 0.45)',
           }}
           className={`absolute inset-6 z-10 rounded-full flex flex-col items-center justify-center
             hover:brightness-[1.04] active:scale-[0.96] transition-[transform,filter] duration-150 cursor-pointer
             ${gold ? 'text-[#4d3a00]' : 'text-white'} ${pop ? 'btn-pop' : ''}`}
         >
           <Icon name="plus" size={24} stroke={2.6} />
-          <span className={`text-[10px] font-semibold mt-1 tracking-[0.14em] ${gold ? 'text-[#4d3a00]/90' : 'text-white/90'}`}>LOG BOTTLE</span>
+          <span className={`text-[13px] font-bold mt-1 ${gold ? 'text-[#4d3a00]' : 'text-white'}`}>Log bottle</span>
         </button>
       </div>
 

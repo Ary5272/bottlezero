@@ -34,15 +34,15 @@ export default function Rewards() {
             <p className="text-lg font-bold text-ink leading-tight flex items-center gap-2">
               {level.name}
               {perks.title && (
-                <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide text-amber-600 bg-amber-400/15 border border-amber-400/40 rounded-full px-2 py-0.5">
-                  <Icon name="sparkle" size={10} stroke={2.6} /> {perks.title}
+                <span className="inline-flex items-center gap-1 text-[12px] font-bold text-amber-600">
+                  <Icon name="star" size={12} stroke={2.4} /> {perks.title}
                 </span>
               )}
             </p>
             <p className="text-[13px] text-muted mt-0.5">
               {level.next
                 ? <><span className="font-semibold text-ink tabular-nums">{level.pointsToNext.toLocaleString()}</span> pts to {level.next.name}</>
-                : 'Highest level reached 🌳'}
+                : 'Highest level reached'}
             </p>
           </div>
           <div className="text-right">
@@ -94,7 +94,7 @@ export default function Rewards() {
               variant="badge"
               compact
               title="No badges yet"
-              text="Log your first bottle to start unlocking achievements — your progress is shown below."
+              text="Log your first bottle to start unlocking achievements. Your progress is shown below."
             />
           </div>
         )}

@@ -32,8 +32,8 @@ export default function RecoveryModal() {
             <Icon name={done ? 'check' : 'lock'} size={26} stroke={2.2} />
           </span>
           <div>
-            <h2 className="text-lg font-bold tracking-tight text-ink">{done ? 'Password updated' : 'Set a new password'}</h2>
-            <p className="text-sm text-muted mt-1">{done ? 'You\'re all set — you\'re signed in.' : 'Choose a new password for your account.'}</p>
+            <h2 className="font-display text-xl font-bold text-ink">{done ? 'Password updated' : 'Set a new password'}</h2>
+            <p className="text-sm text-muted mt-1">{done ? 'You\'re all set and signed in.' : 'Choose a new password for your account.'}</p>
           </div>
         </div>
 

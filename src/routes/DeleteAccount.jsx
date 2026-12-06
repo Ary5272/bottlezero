@@ -83,7 +83,7 @@ export default function DeleteAccount() {
       <section className="bg-surface rounded-2xl border border-line p-4 flex flex-col gap-2.5">
         <h2 className="text-sm font-semibold text-ink">Delete some data, keep your account</h2>
         <p className="text-[13px] text-muted leading-relaxed">
-          You don't need to delete your whole account to clear your data — this works instantly,
+          You don't need to delete your whole account to clear your data. This works instantly,
           with no waiting period and no email required.
         </p>
         <ol className="text-[13px] text-muted leading-relaxed list-decimal pl-4 flex flex-col gap-1.5">
@@ -129,7 +129,7 @@ export default function DeleteAccount() {
           The app-wide community counter shown on the home screen is an aggregate total that
           doesn't identify any individual user, so it isn't reduced when an account is deleted.
           Data saved only on your own device (device-only mode, no account) was never sent to us
-          in the first place — you can already clear that yourself anytime from
+          in the first place. You can already clear that yourself anytime from
           Profile → Reset all data, with no waiting period.
         </p>
       </section>

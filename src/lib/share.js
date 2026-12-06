@@ -16,5 +16,5 @@ export async function shareContent({ title, text, url }) {
 }
 
 export function impactMessage(impact) {
-  return `I've saved ${impact.bottles} plastic bottles with BottleZero — that's ${impact.plasticKg}kg of plastic and ${impact.co2Kg}kg of CO₂ kept out of the environment! 🌍💧 Join me:`
+  return `I've saved ${impact.bottles} plastic bottles with BottleZero. That's ${impact.plasticKg} kg of plastic and ${impact.co2Kg} kg of CO₂ kept out of the environment. Join me:`
 }

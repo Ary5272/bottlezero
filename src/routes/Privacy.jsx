@@ -45,7 +45,7 @@ export default function Privacy() {
           BottleZero has no ads, no ad networks, and no third-party analytics or tracking scripts.
           Your data is never sold or shared with advertisers. The only outside services involved
           are Supabase (the database, for accounts and syncing), Vercel (hosting), and OpenStreetMap
-          (map data) — each only handles what's needed to make that one feature work.
+          (map data). Each only handles what's needed to make that one feature work.
         </p>
       </section>
 

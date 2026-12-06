@@ -90,7 +90,7 @@ refill, and turning it into a game with friends.
 - **Interactive walkthrough**: after onboarding, a spotlight walkthrough highlights the real
   controls one at a time (log button, map, challenges, profile). Replayable from Profile.
 - **Dark mode**: light / dark / system, persisted, with no flash on load.
-- Minimal design system: Inter font, single emerald accent, custom line-icon set, soft elevation.
+- Minimal design system: Fraunces for headings and big numbers, Atkinson Hyperlegible Next for everything else (both bundled so they work offline), a single emerald accent, a custom line-icon set and flat surfaces.
 - Toasts, ripple + haptic feedback, page transitions — all respecting `prefers-reduced-motion`.
 - **PWA install banner** for one-tap "add to home screen".
 

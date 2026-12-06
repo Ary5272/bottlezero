@@ -6,7 +6,7 @@ import Icon from '../components/Icon'
 import EmptyState from '../components/EmptyState'
 import { localDay } from '../lib/date'
 
-const EQUIV_ICONS = { car: 'cloud', phone: 'sparkle', bulb: 'sparkle', bag: 'recycle' }
+const EQUIV_ICONS = { car: 'car', phone: 'phone', bulb: 'bulb', bag: 'recycle' }
 
 const SOURCE_LABELS = {
   home: 'At home',
@@ -120,7 +120,7 @@ export default function Insights() {
         </div>
       </section>
 
-      <section className="grid grid-cols-3 gap-3">
+      <section className="grid grid-cols-3 bg-surface rounded-2xl border border-line divide-x divide-line">
         <MiniStat value={data.thisWeek} label="this week" />
         <MiniStat value={data.avg} label="daily avg" />
         <MiniStat value={data.best} label="best day" />
@@ -213,8 +213,8 @@ export default function Insights() {
 
 function MiniStat({ value, label }) {
   return (
-    <div className="bg-surface rounded-2xl border border-line p-3 text-center">
-      <p className="text-xl font-bold text-ink tabular-nums">{value}</p>
+    <div className="p-3 text-center">
+      <p className="font-display text-2xl font-bold text-ink tabular-nums">{value}</p>
       <p className="text-[11px] text-faint mt-0.5">{label}</p>
     </div>
   )

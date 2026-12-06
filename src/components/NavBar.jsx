@@ -14,10 +14,10 @@ const links = [
 export default function NavBar() {
   return (
     <nav
-      className="sticky bottom-0 z-40 px-3 pt-2 pointer-events-none"
-      style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
+      className="sticky bottom-0 z-40 bg-surface border-t border-line"
+      style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
     >
-      <div className="pointer-events-auto mx-auto max-w-md flex justify-around items-stretch h-16 rounded-2xl border border-line bg-surface/95 backdrop-blur-md shadow-float">
+      <div className="mx-auto max-w-md flex justify-around items-stretch h-16">
         {links.map(({ to, icon, label }) => (
           <NavLink
             key={to}

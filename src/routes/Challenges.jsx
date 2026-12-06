@@ -142,7 +142,7 @@ export default function Challenges() {
         <h2 className="text-sm font-semibold text-ink">Your challenges</h2>
         {loading && <p className="text-[13px] text-faint">Loading…</p>}
         {!loading && challenges.length === 0 && (
-          <p className="text-[13px] text-faint">No challenges yet — create one or join with a code.</p>
+          <p className="text-[13px] text-faint">No challenges yet. Create one or join with a code.</p>
         )}
         {challenges.map(ch => {
           const board = boards[ch.code]
@@ -182,8 +182,8 @@ export default function Challenges() {
                   {board.length === 0 && <p className="text-xs text-faint">No data yet.</p>}
                   {board.map((row, i) => (
                     <div key={i} className="flex items-center gap-2.5 py-1">
-                      <span className="text-xs w-5 text-center font-semibold text-faint tabular-nums">
-                        {['🥇','🥈','🥉'][i] || i + 1}
+                      <span className={`text-xs w-5 text-center font-bold tabular-nums ${i < 3 ? 'text-ink' : 'text-faint'}`}>
+                        {i + 1}
                       </span>
                       <span className="text-[13px] flex-1 truncate text-ink flex items-center gap-1.5">
                         {row.name || 'Anonymous'}

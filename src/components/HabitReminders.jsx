@@ -36,8 +36,8 @@ export default function HabitReminders() {
       try {
         new Notification('BottleZero', {
           body: tc === 0
-            ? "Don't forget to log your refills today 💧"
-            : `${remaining} more to hit today's goal — keep your streak alive!`,
+            ? "Don't forget to log your refills today."
+            : `${remaining} more to hit today's goal. Keep your streak alive!`,
           icon: '/icons/icon-192.png',
           tag: 'bottlezero-daily',
         })
